@@ -1,21 +1,83 @@
 # DealRush
 
-A freelance marketplace where the price is negotiated. Clients publish projects, freelancers send
-proposals, both sides meet in a live negotiation room, and a final offer accepted by both becomes a contract with
-milestones.
+**Agree on the price before the work starts.**
+
+DealRush is a freelance marketplace built around negotiation. Clients publish projects, freelancers compete with proposals, and both
+sides settle price and delivery in a live room. A contract exists only after both have accepted the same final offer.
+
+![DealRush landing page](docs/screenshots/landing.png)
+
+[Quick start](#quick-start) · [Features](#features) · [Architecture](docs/ARCHITECTURE.md) · [Security](docs/SECURITY.md) · [API and business rules](docs/CONTRACT.md)
+
+## How a deal happens
+
+```mermaid
+flowchart LR
+  A[Client publishes<br/>a project] --> B[Freelancers send<br/>proposals]
+  B --> C[Client compares and<br/>invites one to negotiate]
+  C --> D[Live room: chat,<br/>offers, countdown]
+  D --> E{Final offer<br/>accepted by both?}
+  E -- not yet --> D
+  E -- yes --> F[Contract with<br/>milestones]
+```
+
+- Only one offer is on the table at a time. A new offer replaces the last one.
+- Ordinary counteroffers keep the conversation going. Only a **final** offer can be accepted, and never by the person who sent it.
+- If both sides accept at the same moment, the database still allows exactly one contract.
+- Every message and offer is stored in PostgreSQL. The live connection only delivers them, so nothing is lost when it drops.
+
+![A negotiation room with chat, the current offer and the price movement](docs/screenshots/negotiation-room.png)
+
+## Features
+
+| Client | Freelancer | Administrator |
+|---|---|---|
+| Publish, edit and cancel projects | Search projects by category, budget and skill | Suspend and reactivate accounts |
+| Compare proposals by price, delivery and track record | Send, edit and withdraw proposals | Remove and restore projects |
+| Invite, accept or reject | Negotiate with offers and counteroffers | Handle reported projects |
+| Approve milestones and complete contracts | Submit milestones and track earnings | Read the security and activity log |
+
+Everyone also gets a dashboard, saved notifications, a profile, and a list of their signed-in devices with remote sign-out.
+
+![Client dashboard](docs/screenshots/client-dashboard.png)
+
+## What is under the hood
 
 | Part | Technology |
 |---|---|
-| Frontend | Next.js 16, TypeScript, Tailwind CSS |
-| Backend | FastAPI, SQLAlchemy, Alembic, Python 3.13 |
+| Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS, shadcn/ui, TanStack Query, Recharts |
+| Backend | Python 3.13, FastAPI, SQLAlchemy, Pydantic, Alembic, WebSockets |
 | Data | PostgreSQL 17, Redis 7 |
-| Identity | Keycloak 26.4 (OpenID Connect, code flow with PKCE) |
-| Edge | Nginx, HTTPS |
+| Identity | Keycloak 26.4 |
+| Edge | Nginx with HTTPS |
+| Runtime | Docker Compose |
 
-[Architecture](docs/ARCHITECTURE.md) | [Security](docs/SECURITY.md) | [Build contract and API list](docs/CONTRACT.md) |
-API reference at <https://localhost/api/docs> while the stack runs
+```mermaid
+flowchart LR
+  browser([Browser]) -- HTTPS and WSS --> nginx[Nginx]
+  nginx --> frontend[Next.js]
+  nginx --> backend[FastAPI]
+  nginx --> keycloak[Keycloak]
+  backend --> postgres[(PostgreSQL)]
+  backend --> redis[(Redis)]
+  backend --> keycloak
+  keycloak --> postgres
+```
 
-## Start
+Nginx is the only service reachable from outside. The rest talk to each other on internal Docker networks.
+
+### The four engineering topics
+
+| Topic | What DealRush does |
+|---|---|
+| **Authentication and authorization** | OpenID Connect with PKCE through Keycloak. Tokens stay encrypted on the server and never reach the browser. Refresh tokens rotate and cannot be reused. Roles and ownership are checked in the backend on every request. |
+| **Application security** | CSRF tokens, a strict CORS list, a Content Security Policy with a new nonce per request, validated input, and an audit log. Asking for someone else's project, proposal or room answers "not found". |
+| **Redis caching and rate limiting** | Public lists, profiles and statistics are cached and refreshed after changes. Sign-ins, proposals, messages and offers are limited, and going over answers 429. |
+| **Reverse proxy and HTTPS** | Nginx ends TLS, redirects HTTP, routes traffic, sets security headers and hides Keycloak's admin console. |
+
+[docs/SECURITY.md](docs/SECURITY.md) lists each control with the code behind it, the test that covers it, and a way to see it work.
+
+## Quick start
 
 You need Docker with Compose v2.24 or newer, about 4 GB of memory for containers, and free ports 80 and 443.
 
@@ -26,6 +88,8 @@ docker compose up --build
 
 Wait until `nginx` starts, which is the last service, then open <https://localhost>. The first start takes a few minutes: images are
 built, databases and the Keycloak realm are created, migrations run and demo data is added.
+
+The API reference is at <https://localhost/api/docs>.
 
 The browser warns about the certificate because Nginx generated it itself. Accept the warning, or trust the certificate:
 

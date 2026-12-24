@@ -87,7 +87,8 @@ Files: `infra/nginx/`. Everything here is checked by `smoke.sh`.
 - **Keycloak through an allowlist.** Only the `dealrush` realm and static files pass. Admin console, master realm, metrics and client registration answer 404, also for
   encoded, doubled or `;`-suffixed paths.
 - **Internal API closed.** `/api/internal/` answers 404 from outside.
-- **Client address.** `X-Forwarded-For` is overwritten, not extended, so nobody can choose the address they are limited by.
+- **Client address.** `X-Forwarded-For` is overwritten, not extended, so nobody can choose the address they are limited by. The one exception is
+  port 8444, which only the optional tunnel container can reach: there the address the tunnel adds is used.
 - **Logs.** Access logs leave out query strings, which carry authorization codes. Nginx error logs can still contain one when a request fails.
 
 HSTS is 5 minutes in `.env.example`, because a long value on `localhost` would force other local projects onto HTTPS. Use a year on a real domain.
