@@ -1,0 +1,14 @@
+# Optional: share the running stack through ngrok. See "Share it through a tunnel" in README.md.
+services:
+  tunnel:
+    image: ngrok/ngrok:alpine
+    command: ["http", "https://nginx:8444", "--config", "/etc/ngrok.yml", "--log", "stdout", "--log-format", "logfmt"]
+    volumes: ["${NGROK_CONFIG:?set NGROK_CONFIG in .env to the path of your ngrok.yml}:/etc/ngrok.yml:ro"]
+    networks: [public]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 128m
+    restart: unless-stopped
+  nginx:
+    environment:
+      TUNNEL_HOST: ${TUNNEL_HOST:-}

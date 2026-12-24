@@ -1,0 +1,63 @@
+# Self-contained test stack: throwaway databases on tmpfs, nothing published.
+#
+#   docker compose -f docker-compose.test.yml run --rm tests pytest -q
+#
+# Two people at once: give each their own database and Redis database number.
+#   TEST_DB_NAME=dealrush_b TEST_REDIS_DB=1 docker compose -f docker-compose.test.yml run --rm tests pytest -q
+#
+# After requirements*.txt changed: docker compose -f docker-compose.test.yml build tests
+name: dealrush-test
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    command: ["postgres", "-c", "fsync=off", "-c", "synchronous_commit=off", "-c", "full_page_writes=off", "-c", "max_connections=200"]
+    environment:
+      POSTGRES_USER: dealrush
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: dealrush_test
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "dealrush"]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--requirepass", "test", "--save", "", "--appendonly", "no"]
+    tmpfs: [/data]
+    environment:
+      REDISCLI_AUTH: test
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+
+  tests:
+    build:
+      context: ./backend
+      target: test
+    profiles: [run]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    entrypoint: ["sh", "/opt/test/entrypoint.sh"]
+    command: ["pytest", "-q"]
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+      - ./infra/test:/opt/test:ro
+    environment:
+      ENVIRONMENT: test
+      TEST_DB_NAME: ${TEST_DB_NAME:-dealrush_test}
+      DATABASE_URL: postgresql+asyncpg://dealrush:test@postgres:5432/${TEST_DB_NAME:-dealrush_test}
+      REDIS_URL: redis://:test@redis:6379/${TEST_REDIS_DB:-0}
+      PUBLIC_URL: https://localhost
+      CORS_ORIGINS: https://localhost
+      # Nothing listens here: tests must stub Keycloak, never reach a real one.
+      KEYCLOAK_INTERNAL_URL: http://keycloak:8080/auth
+      OIDC_CLIENT_SECRET: test-web-secret
+      KEYCLOAK_ADMIN_CLIENT_SECRET: test-admin-secret
+      SESSION_ENCRYPTION_KEY: dGVzdC1vbmx5LWtleS0zMi1ieXRlcy1sb25nLSEhISE=

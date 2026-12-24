@@ -1,0 +1,28 @@
+[project]
+name = "dealrush-api"
+version = "1.0.0"
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+# One loop for the run: the module-level engine and Redis pools are bound to it.
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+addopts = "-ra --strict-markers"
+cache_dir = "/tmp/pytest_cache"
+
+[tool.ruff]
+line-length = 140
+target-version = "py313"
+cache-dir = "/tmp/ruff_cache"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "S", "SIM", "RUF"]
+ignore = ["RUF012", "UP046", "SIM105", "SIM117", "S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S"]
+"tests/conftest.py" = ["S", "E402"]
+"alembic/versions/**" = ["E501", "I001"]
+"app/models.py" = ["I001"]

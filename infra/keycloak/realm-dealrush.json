@@ -1,0 +1,287 @@
+{
+  "realm": "dealrush",
+  "enabled": true,
+  "displayName": "DealRush",
+  "displayNameHtml": "DealRush",
+  "loginTheme": "dealrush",
+  "sslRequired": "external",
+  "registrationAllowed": true,
+  "registrationEmailAsUsername": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "editUsernameAllowed": false,
+  "resetPasswordAllowed": false,
+  "verifyEmail": false,
+  "rememberMe": false,
+  "passwordPolicy": "length(10) and maxLength(128) and upperCase(1) and lowerCase(1) and digits(1) and specialChars(1) and notUsername(undefined) and notEmail(undefined)",
+  "bruteForceProtected": true,
+  "permanentLockout": false,
+  "failureFactor": 5,
+  "waitIncrementSeconds": 60,
+  "maxFailureWaitSeconds": 900,
+  "maxDeltaTimeSeconds": 43200,
+  "quickLoginCheckMilliSeconds": 1000,
+  "minimumQuickLoginWaitSeconds": 60,
+  "defaultSignatureAlgorithm": "RS256",
+  "revokeRefreshToken": true,
+  "refreshTokenMaxReuse": 0,
+  "accessTokenLifespan": 300,
+  "accessCodeLifespan": 60,
+  "accessCodeLifespanLogin": 1800,
+  "ssoSessionIdleTimeout": 7200,
+  "ssoSessionMaxLifespan": 28800,
+  "eventsEnabled": true,
+  "eventsExpiration": 2592000,
+  "eventsListeners": [
+    "jboss-logging"
+  ],
+  "adminEventsEnabled": true,
+  "adminEventsDetailsEnabled": false,
+  "roles": {
+    "realm": [
+      {
+        "name": "client",
+        "description": "Publishes projects"
+      },
+      {
+        "name": "freelancer",
+        "description": "Submits proposals"
+      },
+      {
+        "name": "admin",
+        "description": "Operates the platform"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "dealrush-web",
+      "name": "DealRush web (backend for frontend)",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${OIDC_CLIENT_SECRET}",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "rootUrl": "${PUBLIC_URL}",
+      "baseUrl": "/",
+      "redirectUris": [
+        "${PUBLIC_URL}/api/v1/auth/callback"
+      ],
+      "webOrigins": [],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "${PUBLIC_URL}/"
+      },
+      "fullScopeAllowed": false,
+      "protocolMappers": [
+        {
+          "name": "dealrush-api audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "dealrush-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        },
+        {
+          "name": "realm roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "realm_access.roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "userinfo.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        }
+      ],
+      "defaultClientScopes": [
+        "basic",
+        "profile",
+        "email"
+      ],
+      "optionalClientScopes": []
+    },
+    {
+      "clientId": "dealrush-admin",
+      "name": "DealRush backend service account",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${KEYCLOAK_ADMIN_CLIENT_SECRET}",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "redirectUris": [],
+      "webOrigins": []
+    }
+  ],
+  "scopeMappings": [
+    {
+      "client": "dealrush-web",
+      "roles": [
+        "client",
+        "freelancer",
+        "admin"
+      ]
+    }
+  ],
+  "identityProviders": [
+    {
+      "alias": "google",
+      "providerId": "google",
+      "displayName": "Google",
+      "enabled": "${GOOGLE_IDP_ENABLED}",
+      "trustEmail": true,
+      "storeToken": false,
+      "linkOnly": false,
+      "firstBrokerLoginFlowAlias": "first broker login",
+      "config": {
+        "clientId": "${GOOGLE_CLIENT_ID}",
+        "clientSecret": "${GOOGLE_CLIENT_SECRET}",
+        "defaultScope": "openid profile email",
+        "syncMode": "IMPORT",
+        "useJwksUrl": "true"
+      }
+    }
+  ],
+  "users": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "username": "client@dealrush.dev",
+      "email": "client@dealrush.dev",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Maya",
+      "lastName": "Bennett",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DealRush!2026",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "client"
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "username": "client2@dealrush.dev",
+      "email": "client2@dealrush.dev",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Oscar",
+      "lastName": "Lind",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DealRush!2026",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "client"
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000011",
+      "username": "freelancer@dealrush.dev",
+      "email": "freelancer@dealrush.dev",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Liam",
+      "lastName": "Justin",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DealRush!2026",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "freelancer"
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000012",
+      "username": "freelancer2@dealrush.dev",
+      "email": "freelancer2@dealrush.dev",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Amara",
+      "lastName": "Osei",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DealRush!2026",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "freelancer"
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000013",
+      "username": "freelancer3@dealrush.dev",
+      "email": "freelancer3@dealrush.dev",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Kenji",
+      "lastName": "Mori",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DealRush!2026",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "freelancer"
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000099",
+      "username": "admin@dealrush.dev",
+      "email": "admin@dealrush.dev",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Rosa",
+      "lastName": "Almeida",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DealRush!2026",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "admin"
+      ]
+    },
+    {
+      "username": "service-account-dealrush-admin",
+      "enabled": true,
+      "serviceAccountClientId": "dealrush-admin",
+      "clientRoles": {
+        "realm-management": [
+          "manage-users",
+          "view-users",
+          "view-realm"
+        ]
+      }
+    }
+  ]
+}

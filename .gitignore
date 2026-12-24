@@ -1,0 +1,17 @@
+.env
+node_modules/
+.next/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.pem
+*.key
+*.crt
+test-results/
+playwright-report/
+next-env.d.ts
+*.tsbuildinfo
+
+# Third-party design reference, not ours to publish
+docs/design-reference.png
