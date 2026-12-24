@@ -1,11 +1,12 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Ban, CalendarDays, CheckCircle2, FileSignature, FileText, Loader2, LogIn, Pencil, Rocket, Wallet } from "lucide-react";
+import { ArrowLeft, Ban, CalendarDays, CheckCircle2, FileSignature, FileText, FileX2, Loader2, LogIn, Pencil, Rocket, Wallet } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/app/confirm-dialog";
+import { EmptyState } from "@/components/app/empty-state";
 import { ErrorState } from "@/components/app/error-state";
 import { SkillChips } from "@/components/app/skill-chips";
 import { StatusBadge } from "@/components/app/status-badge";
@@ -252,16 +253,20 @@ export function ProjectDetail({ id }: { id: string }) {
       <>
         <div className="mb-6"><BackLink /></div>
         <div className="panel">
-          <ErrorState
-            error={error}
-            title={missing ? "This project is not available" : undefined}
-            onRetry={missing ? undefined : () => void refetch()}
-          />
           {missing ? (
-            <p className="-mt-6 px-6 pb-10 text-center text-sm text-muted-foreground">
-              It may have been closed, removed, or it is a draft that only its owner can see.
-            </p>
-          ) : null}
+            <EmptyState
+              icon={FileX2}
+              title="This project is not available"
+              description="It may have been closed, removed, or it is a draft that only its owner can see."
+              action={
+                <Button asChild variant="outline">
+                  <Link href="/projects">Browse open projects</Link>
+                </Button>
+              }
+            />
+          ) : (
+            <ErrorState error={error} onRetry={() => void refetch()} />
+          )}
         </div>
       </>
     );

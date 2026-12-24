@@ -109,9 +109,14 @@ export function AdminReports() {
                 </div>
                 <blockquote className="mt-3 whitespace-pre-wrap break-words rounded-xl bg-muted/60 px-4 py-3 text-sm text-foreground/90">{report.reason}</blockquote>
                 <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <p className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
                     <UserAvatar user={report.reporter} size="xs" />
-                    Reported by {report.reporter.display_name} · <time dateTime={report.created_at}>{dateTime(report.created_at)}</time>
+                    <span className="min-w-0">
+                      Reported by <span className="font-medium text-foreground/90">{report.reporter.display_name}</span> ·{" "}
+                      <time dateTime={report.created_at} className="whitespace-nowrap">
+                        {dateTime(report.created_at)}
+                      </time>
+                    </span>
                   </p>
                   {report.status === "open" ? (
                     <div className="flex flex-wrap justify-end gap-2">

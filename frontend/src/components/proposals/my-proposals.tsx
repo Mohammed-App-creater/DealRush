@@ -130,7 +130,7 @@ function ProposalCard({ proposal, onEdit, onWithdraw }: { proposal: Proposal; on
   const { project } = proposal;
   const position = proposal.price > project.budget_max ? "above" : proposal.price < project.budget_min ? "below" : "within";
   return (
-    <li className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+    <li className="panel p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div className="min-w-0">
           <Link href={routes.project(project.id)} className="rounded text-base font-semibold text-foreground outline-none hover:underline focus-visible:ring-2 focus-visible:ring-indigo-500">
@@ -161,7 +161,7 @@ function ProposalCard({ proposal, onEdit, onWithdraw }: { proposal: Proposal; on
         </div>
       </dl>
 
-      <p className="mt-3 line-clamp-3 whitespace-pre-wrap break-words text-sm text-foreground/80">{proposal.cover_letter}</p>
+      <p className="mt-3 line-clamp-3 break-words text-sm text-foreground/80">{proposal.cover_letter}</p>
 
       {proposal.status === "submitted" || proposal.negotiation_id ? (
         <div className="mt-4 flex flex-wrap justify-end gap-2">

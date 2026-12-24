@@ -125,7 +125,7 @@ export function NegotiationRoom({ id }: { id: string }) {
           Negotiations
         </Link>
         {notFound ? (
-          <div className="rounded-2xl border border-border bg-card p-8 text-center shadow-sm">
+          <div className="panel p-8 text-center">
             <p className="text-base font-semibold">This negotiation is not available</p>
             <p className="mt-1 text-sm text-muted-foreground">It does not exist, or you are not one of its two parties.</p>
           </div>
@@ -247,13 +247,34 @@ export function NegotiationRoom({ id }: { id: string }) {
       {/* Mobile: countdown, current number and the two views stay pinned while either view scrolls */}
       <div className="sticky top-16 z-10 -mx-4 border-y border-border bg-background/95 px-4 py-2 backdrop-blur lg:hidden">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-            <CountdownChip countdown={countdown} running={active} />
-            <ConnectionIndicator state={room.connection} retryInSeconds={room.retryInSeconds} onRetry={room.reconnectNow} ended={!active} />
-          </div>
+          {active ? (
+            <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+              <CountdownChip countdown={countdown} running={active} />
+              <ConnectionIndicator state={room.connection} retryInSeconds={room.retryInSeconds} onRetry={room.reconnectNow} ended={!active} />
+            </div>
+          ) : (
+            <p className="min-w-0 text-xs text-muted-foreground">
+              {shownOffer ? (shownOffer.status === "accepted" ? "Agreed terms" : "Last offer on the table") : "No offer on the table, freelancer asked"}
+            </p>
+          )}
           <p className="shrink-0 text-right text-xs text-muted-foreground">
-            {shownOffer ? (shownOffer.status === "accepted" ? "Agreed" : shownOffer.is_final ? "Final offer" : "Offer") : "Asking"}
-            <span className="ml-1.5 text-sm font-semibold tabular-nums text-foreground">{money(shownOffer ? shownOffer.amount : detail.proposed_price)}</span>
+            {active ? (
+              shownOffer ? (
+                shownOffer.is_final ? (
+                  <>
+                    Final<span className="hidden sm:inline"> offer</span>
+                  </>
+                ) : (
+                  "Offer"
+                )
+              ) : (
+                "Asking"
+              )
+            ) : null}
+            <span className="ml-1.5 text-sm font-semibold tabular-nums text-foreground">
+              {money(shownOffer ? shownOffer.amount : detail.proposed_price)}
+              {!active && shownOffer ? <span className="font-normal text-muted-foreground"> · {days(shownOffer.delivery_days)}</span> : null}
+            </span>
           </p>
         </div>
         <div role="tablist" aria-label="Negotiation views" className="mt-2 grid grid-cols-2 gap-1 rounded-xl bg-muted p-1">
@@ -299,7 +320,7 @@ export function NegotiationRoom({ id }: { id: string }) {
         </div>
 
         <div id="room-panel-deal" role="tabpanel" aria-labelledby="room-tab-deal" className={cn("space-y-4 lg:block", tab === "deal" ? "block" : "hidden")}>
-          <section aria-label="Deal" className="space-y-5 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+          <section aria-label="Deal" className="panel space-y-5 p-4 sm:p-5">
             <dl className="grid grid-cols-2 gap-3">
               <div className="rounded-xl bg-muted/60 p-3">
                 <dt className="text-xs text-muted-foreground">Project budget</dt>
@@ -314,7 +335,14 @@ export function NegotiationRoom({ id }: { id: string }) {
             </dl>
 
             <div>
-              <h2 className="mb-2 text-sm font-semibold text-foreground">{detail.status === "agreed" ? "Agreed offer" : "Current offer"}</h2>
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                <h2 className="text-sm font-semibold text-foreground">{detail.status === "agreed" ? "Agreed offer" : "Current offer"}</h2>
+                {needsMe ? (
+                  <span className="inline-flex items-center rounded-full bg-indigo-600 px-2 py-0.5 text-xs font-semibold text-white">Your move</span>
+                ) : open && side && pending && them ? (
+                  <span className="text-xs text-muted-foreground">Waiting for {them.display_name}</span>
+                ) : null}
+              </div>
               <CurrentOffer detail={detail} offer={shownOffer} side={side} myId={myId} open={open} busy={busy} onAccept={accept} onReject={reject} />
             </div>
 
@@ -330,7 +358,7 @@ export function NegotiationRoom({ id }: { id: string }) {
           </section>
 
           {open && side && myId ? (
-            <section aria-labelledby="make-offer-title" className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+            <section aria-labelledby="make-offer-title" className="panel p-4 sm:p-5">
               <h2 id="make-offer-title" className="text-sm font-semibold text-foreground">
                 {pending && pending.sender_id !== myId ? "Answer with your own offer" : pending ? "Change your offer" : "Make an offer"}
               </h2>
@@ -349,7 +377,7 @@ export function NegotiationRoom({ id }: { id: string }) {
             </section>
           ) : null}
 
-          <section className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+          <section className="panel p-4 sm:p-5">
             <OfferHistory detail={detail} myId={myId} />
           </section>
 

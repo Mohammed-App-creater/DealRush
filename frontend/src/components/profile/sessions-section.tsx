@@ -53,7 +53,7 @@ export function SessionsSection() {
   return (
     <section className="panel p-5 sm:p-6" aria-labelledby="sessions-title">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
+        <div className="min-w-0 flex-[1_1_16rem]">
           <h2 id="sessions-title" className="text-base font-bold text-foreground">Active sessions</h2>
           <p className="mt-1 max-w-xl text-sm text-muted-foreground">
             Every browser where you are signed in. If you do not recognise one, sign it out and change your password.

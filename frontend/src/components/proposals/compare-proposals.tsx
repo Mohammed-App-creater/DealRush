@@ -84,7 +84,7 @@ function ProposalColumn({ proposal, project, scale, best, several, onAction, tod
   const long = proposal.cover_letter.length > 260;
 
   return (
-    <li className="panel flex min-w-0 flex-col overflow-hidden">
+    <li className="panel row-span-6 grid min-w-0 grid-rows-subgrid gap-y-0 overflow-hidden">
       <div className="flex items-start gap-3 p-4 sm:p-5">
         <UserAvatar user={freelancer} size="md" />
         <div className="min-w-0 flex-1">
@@ -96,7 +96,7 @@ function ProposalColumn({ proposal, project, scale, best, several, onAction, tod
         <StatusBadge status={proposal.status} />
       </div>
 
-      <dl className="flex-1">
+      <dl className="row-span-4 grid grid-rows-subgrid gap-y-0">
         <Fact label="Price">
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
             <span className="text-2xl font-bold tabular-nums tracking-tight text-foreground">{money(proposal.price)}</span>
@@ -119,15 +119,15 @@ function ProposalColumn({ proposal, project, scale, best, several, onAction, tod
         </Fact>
         <Fact label="Track record">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="flex items-center gap-1.5 text-sm font-semibold tabular-nums text-foreground">
-              <BadgeCheck className="size-4 text-primary" aria-hidden="true" />
+            <span className={cn("flex items-center gap-1.5 text-sm tabular-nums", freelancer.completed_contracts > 0 ? "font-semibold text-foreground" : "text-muted-foreground")}>
+              {freelancer.completed_contracts > 0 ? <BadgeCheck className="size-4 text-primary" aria-hidden="true" /> : null}
               {number(freelancer.completed_contracts)} completed {freelancer.completed_contracts === 1 ? "contract" : "contracts"}
             </span>
             {several && best.record > 0 && freelancer.completed_contracts === best.record ? <Best icon={Trophy}>Most experience here</Best> : null}
           </div>
         </Fact>
         <Fact label="Cover letter">
-          <p className={cn("whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground/85", !expanded && long && "line-clamp-5")}>{proposal.cover_letter}</p>
+          <p className={cn("break-words text-sm leading-relaxed text-foreground/85", !expanded && long ? "line-clamp-5" : "whitespace-pre-wrap")}>{proposal.cover_letter}</p>
           {long ? (
             <button type="button" onClick={() => setExpanded((value) => !value)} aria-expanded={expanded} className="mt-1 rounded text-sm font-medium text-primary underline-offset-4 hover:underline">
               {expanded ? "Show less" : "Read all"}
@@ -138,7 +138,7 @@ function ProposalColumn({ proposal, project, scale, best, several, onAction, tod
         </Fact>
       </dl>
 
-      <div className="flex flex-col gap-2 border-t border-border bg-muted/40 p-4 sm:px-5">
+      <div className="flex flex-col justify-end gap-2 border-t border-border bg-muted/40 p-4 sm:px-5">
         {actionable ? (
           <>
             <Button type="button" variant="gradient" className="h-11" onClick={() => onAction("invite")} aria-label={`Invite ${freelancer.display_name} to negotiate`}>

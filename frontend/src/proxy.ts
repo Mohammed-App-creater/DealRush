@@ -45,7 +45,14 @@ export function proxy(request: NextRequest) {
     const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "";
     const proto = request.headers.get("x-forwarded-proto") === "http" ? "http" : request.headers.get("x-forwarded-proto") === "https" ? "https" : request.nextUrl.protocol.replace(":", "");
     const origin = HOST_PATTERN.test(host) ? `${proto}://${host}` : request.nextUrl.origin;
-    return NextResponse.redirect(new URL(target, origin));
+    // A host that passes the pattern can still be unusable (a port above 65535, say). Never let that throw.
+    let destination: URL;
+    try {
+      destination = new URL(target, origin);
+    } catch {
+      destination = new URL(target, request.nextUrl);
+    }
+    return NextResponse.redirect(destination);
   }
 
   const nonce = Buffer.from(crypto.getRandomValues(new Uint8Array(18))).toString("base64");

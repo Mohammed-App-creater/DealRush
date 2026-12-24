@@ -17,10 +17,12 @@ export interface SkillPickerProps {
   /** id of the element that labels the group. */
   labelledBy?: string;
   invalid?: boolean;
+  /** A shorter list for narrow places such as a filter column. Forms show more rows so selected skills stay in view. */
+  compact?: boolean;
 }
 
 /** Toggle chips over the skill catalogue, with a filter box once the list is long. */
-export function SkillPicker({ value, onChange, by = "id", max, labelledBy, invalid }: SkillPickerProps) {
+export function SkillPicker({ value, onChange, by = "id", max, labelledBy, invalid, compact = false }: SkillPickerProps) {
   const { data: skills, isPending, isError, refetch } = useSkills();
   const [filter, setFilter] = useState("");
   const filterId = useId();
@@ -67,7 +69,7 @@ export function SkillPicker({ value, onChange, by = "id", max, labelledBy, inval
           <Input id={filterId} value={filter} onChange={(event) => setFilter(event.target.value)} placeholder="Filter skills" className="h-9 pl-9" />
         </div>
       ) : null}
-      <div role="group" aria-labelledby={labelledBy} className="flex max-h-44 flex-wrap gap-2 overflow-y-auto p-0.5">
+      <div role="group" aria-labelledby={labelledBy} className={cn("flex flex-wrap gap-2 overflow-y-auto p-0.5", compact ? "max-h-44" : "max-h-80")}>
         {visible.length === 0 ? <p className="py-2 text-sm text-muted-foreground">No skill matches “{filter}”.</p> : null}
         {visible.map((skill) => {
           const on = selected.has(keyOf(skill));
@@ -91,7 +93,7 @@ export function SkillPicker({ value, onChange, by = "id", max, labelledBy, inval
       </div>
       {max !== undefined ? (
         <p className="tabular mt-2 text-xs text-muted-foreground" aria-live="polite">
-          {selected.size} of {max} selected
+          {selected.size} selected · up to {max}
         </p>
       ) : null}
     </div>

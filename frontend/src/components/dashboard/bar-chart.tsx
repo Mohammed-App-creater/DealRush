@@ -4,9 +4,8 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 import { money, moneyCompact, number } from "@/lib/format";
 import type { ChartPoint } from "@/lib/types";
 
-/** Series colours, checked as a pair with the dataviz palette validator on a white surface. */
+/** The one series colour: indigo, 5.6:1 against the white panel. */
 export const SERIES_1 = "#5b4be0";
-export const SERIES_2 = "#0d9488";
 
 type Format = "money" | "count";
 
@@ -36,8 +35,6 @@ interface Props {
   data: ChartPoint[];
   /** What `value` measures, e.g. "proposals". Used in the tooltip, the legend and the table for screen readers. */
   seriesLabel: string;
-  /** Only rendered when the data carries `value2`. */
-  series2Label?: string;
   format: Format;
   /** One sentence describing the chart for assistive technology. */
   summary: string;
@@ -47,10 +44,9 @@ interface Props {
 }
 
 /** Column chart for the dashboards: thin rounded columns, hairline grid, hover and keyboard tooltip, screen-reader table. */
-export function DashboardBarChart({ data, seriesLabel, series2Label = "Second series", format, summary, height = 240, formatLabel }: Props) {
+export function DashboardBarChart({ data, seriesLabel, format, summary, height = 240, formatLabel }: Props) {
   const rows = data.map((point) => ({ ...point, label: formatLabel ? formatLabel(point.label) : point.label }));
-  const hasSecond = rows.some((point) => typeof point.value2 === "number");
-  const allZero = rows.every((point) => !point.value && !point.value2);
+  const allZero = rows.every((point) => !point.value);
   const tick = (value: number) => (format === "money" ? moneyCompact(value) : number(value));
 
   if (rows.length === 0) {
@@ -63,21 +59,9 @@ export function DashboardBarChart({ data, seriesLabel, series2Label = "Second se
 
   return (
     <figure className="m-0">
-      {hasSecond ? (
-        <ul className="mb-2 flex flex-wrap gap-4 text-xs text-muted-foreground">
-          <li className="flex items-center gap-1.5">
-            <span className="size-2.5 rounded-sm" style={{ backgroundColor: SERIES_1 }} aria-hidden="true" />
-            {seriesLabel}
-          </li>
-          <li className="flex items-center gap-1.5">
-            <span className="size-2.5 rounded-sm" style={{ backgroundColor: SERIES_2 }} aria-hidden="true" />
-            {series2Label}
-          </li>
-        </ul>
-      ) : null}
       <div className="relative" style={{ height }} role="img" aria-label={summary}>
         <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-          <BarChart data={rows} margin={{ top: 8, right: 4, bottom: 0, left: 0 }} barGap={2} accessibilityLayer>
+          <BarChart data={rows} margin={{ top: 8, right: 4, bottom: 0, left: 0 }} accessibilityLayer>
             <CartesianGrid vertical={false} stroke="#e8e9f3" />
             <XAxis dataKey="label" tickLine={false} axisLine={{ stroke: "#d9dbea" }} tick={{ fontSize: 12, fill: "#5b6478" }} tickMargin={8} interval="preserveStartEnd" minTickGap={8} />
             <YAxis
@@ -91,7 +75,6 @@ export function DashboardBarChart({ data, seriesLabel, series2Label = "Second se
             />
             <Tooltip cursor={{ fill: "#eef0fb" }} content={(props) => <ChartTooltip {...(props as TooltipShape)} format={format} />} />
             <Bar dataKey="value" name={seriesLabel} fill={SERIES_1} radius={[4, 4, 0, 0]} maxBarSize={24} isAnimationActive={false} />
-            {hasSecond ? <Bar dataKey="value2" name={series2Label} fill={SERIES_2} radius={[4, 4, 0, 0]} maxBarSize={24} isAnimationActive={false} /> : null}
           </BarChart>
         </ResponsiveContainer>
         {allZero ? (
@@ -105,7 +88,6 @@ export function DashboardBarChart({ data, seriesLabel, series2Label = "Second se
           <tr>
             <th scope="col">Period</th>
             <th scope="col">{seriesLabel}</th>
-            {hasSecond ? <th scope="col">{series2Label}</th> : null}
           </tr>
         </thead>
         <tbody>
@@ -113,7 +95,6 @@ export function DashboardBarChart({ data, seriesLabel, series2Label = "Second se
             <tr key={point.label}>
               <th scope="row">{point.label}</th>
               <td>{format === "money" ? money(point.value) : number(point.value)}</td>
-              {hasSecond ? <td>{format === "money" ? money(point.value2) : number(point.value2)}</td> : null}
             </tr>
           ))}
         </tbody>
@@ -128,7 +109,7 @@ export function RankedBars({ rows, format, emptyText }: { rows: { key: string; l
   const max = Math.max(0, ...rows.map((row) => row.value));
   if (rows.length === 0 || max === 0) return <p className="rounded-xl bg-muted/50 px-4 py-8 text-center text-sm text-muted-foreground">{emptyText}</p>;
   return (
-    <ul className="space-y-3">
+    <ul className="space-y-4">
       {rows.map((row) => (
         <li key={row.key} className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)_auto] items-center gap-3 text-sm">
           <span className="truncate text-foreground/90">{row.label}</span>

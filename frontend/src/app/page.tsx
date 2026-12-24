@@ -34,7 +34,7 @@ export default function LandingPage() {
         <section className="relative overflow-hidden">
           <div aria-hidden className="pointer-events-none absolute -top-40 right-[-10%] size-[36rem] rounded-full bg-[radial-gradient(closest-side,rgb(124_58_237/0.16),transparent)]" />
           <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:px-8 lg:pb-24 lg:pt-20">
-            <div>
+            <div className="min-w-0">
               <p className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-primary shadow-panel ring-1 ring-border">
                 <Handshake aria-hidden className="size-3.5" />
                 The freelance marketplace with a negotiation room
@@ -56,7 +56,7 @@ export default function LandingPage() {
                 </Link>
               </p>
             </div>
-            <NegotiationDemo className="mx-auto w-full max-w-xl lg:max-w-none" />
+            <NegotiationDemo className="mx-auto w-full min-w-0 max-w-xl lg:max-w-none" />
           </div>
         </section>
 

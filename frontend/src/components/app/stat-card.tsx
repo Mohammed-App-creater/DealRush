@@ -18,7 +18,7 @@ export function StatCard({ label, value, icon: Icon, hint, tone = "default", cla
   return (
     <div
       className={cn(
-        "relative flex min-w-0 flex-col gap-2 overflow-hidden rounded-2xl p-5",
+        "@container relative flex min-w-0 flex-col gap-2 overflow-hidden rounded-2xl p-5",
         highlight ? "bg-brand text-white shadow-brand" : "panel",
         className,
       )}
@@ -40,7 +40,7 @@ export function StatCard({ label, value, icon: Icon, hint, tone = "default", cla
           </span>
         ) : null}
       </div>
-      <p className={cn("tabular truncate text-[1.75rem] font-bold leading-tight tracking-tight", highlight ? "text-white" : "text-primary")}>
+      <p className={cn("tabular text-2xl font-bold leading-tight tracking-tight [overflow-wrap:anywhere] @[11rem]:text-[1.75rem]", highlight ? "text-white" : "text-primary")}>
         {value}
       </p>
       {hint ? <p className={cn("text-xs", highlight ? "text-white/85" : "text-muted-foreground")}>{hint}</p> : null}

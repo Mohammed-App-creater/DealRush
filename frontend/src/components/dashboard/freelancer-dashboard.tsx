@@ -20,7 +20,7 @@ import { DashboardBarChart } from "./bar-chart";
 import { DashboardSkeleton } from "./dashboard-skeleton";
 import { HighlightCard } from "./highlight-card";
 import { routes } from "./routes";
-import { Panel, viewAllClass } from "./shared";
+import { Panel, statCardClass, viewAllClass } from "./shared";
 
 function shortMonth(label: string): string {
   // "2026-07" or an ISO date becomes "Jul"; anything else is shown as is.
@@ -98,17 +98,17 @@ export function FreelancerDashboard({ me }: { me: Me }) {
     <div className="space-y-5">
       {header}
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_21rem]">
-        <div className="min-w-0 space-y-5">
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            <StatCard label="Available projects" value={number(data.available_projects)} icon={Telescope} hint="Open for proposals now" />
-            <StatCard label="Submitted proposals" value={number(data.submitted_proposals)} icon={Send} hint="Waiting for the client" />
-            <StatCard label="Completed projects" value={number(data.completed_projects)} icon={BadgeCheck} hint="Signed off by clients" />
-            <StatCard label="Total earnings" value={money(data.total_earnings)} icon={Wallet} hint="Recorded, not paid in the app" />
+        <div className="@container min-w-0 space-y-5">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 @min-[44rem]:grid-cols-4">
+            <StatCard className={statCardClass} label="Available projects" value={number(data.available_projects)} icon={Telescope} hint="Open for proposals now" />
+            <StatCard className={statCardClass} label="Submitted proposals" value={number(data.submitted_proposals)} icon={Send} hint="Waiting for the client" />
+            <StatCard className={statCardClass} label="Completed projects" value={number(data.completed_projects)} icon={BadgeCheck} hint="Signed off by clients" />
+            <StatCard className={statCardClass} label="Total earnings" value={money(data.total_earnings)} icon={Wallet} hint="Recorded, not paid in the app" />
           </div>
 
           <div className="grid gap-4 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
-              <HighlightCard label="Pending negotiations" value={number(data.pending_negotiations)} hint="Rooms on the clock" href={routes.negotiations} linkLabel="Open rooms" icon={Handshake} />
+              <HighlightCard label="Pending negotiations" value={number(data.pending_negotiations)} hint="Rooms on the clock" href={routes.negotiations} linkLabel="Open" icon={Handshake} />
               <HighlightCard label="Active contracts" value={number(data.active_contracts)} hint="Work in delivery" href={routes.contracts} linkLabel="View" icon={FileSignature} />
             </div>
             <Panel title="Earnings" description={`${money(earnedInWindow)} from completed contracts in the last 6 months`}>
@@ -146,14 +146,14 @@ export function FreelancerDashboard({ me }: { me: Me }) {
               </div>
             ) : (
               <>
-                <div className="hidden md:block">
+                <div className="@container hidden md:block">
                   <Table>
                     <TableHeader>
                       <TableRow>
                         <TableHead className="pl-5">Project</TableHead>
                         <TableHead className="text-right">Your price</TableHead>
                         <TableHead>Delivery</TableHead>
-                        <TableHead>Updated</TableHead>
+                        <TableHead className="@max-[44rem]:hidden">Updated</TableHead>
                         <TableHead>Status</TableHead>
                         <TableHead className="pr-5 text-right">
                           <span className="sr-only">Actions</span>
@@ -163,7 +163,7 @@ export function FreelancerDashboard({ me }: { me: Me }) {
                     <TableBody>
                       {data.recent_proposals.map((proposal) => (
                         <TableRow key={proposal.id}>
-                          <TableCell className="max-w-64 pl-5">
+                          <TableCell className="max-w-44 pl-5 @min-[48rem]:max-w-64">
                             <Link href={routes.project(proposal.project.id)} className="block truncate rounded font-medium text-foreground outline-none hover:underline focus-visible:ring-2 focus-visible:ring-indigo-500">
                               {proposal.project.title}
                             </Link>
@@ -171,7 +171,7 @@ export function FreelancerDashboard({ me }: { me: Me }) {
                           </TableCell>
                           <TableCell className="text-right font-medium tabular-nums">{money(proposal.price)}</TableCell>
                           <TableCell className="whitespace-nowrap tabular-nums">{days(proposal.delivery_days)}</TableCell>
-                          <TableCell className="whitespace-nowrap text-muted-foreground">{relativeTime(proposal.updated_at)}</TableCell>
+                          <TableCell className="@max-[44rem]:hidden whitespace-nowrap text-muted-foreground">{relativeTime(proposal.updated_at)}</TableCell>
                           <TableCell>
                             <StatusBadge status={proposal.status} />
                           </TableCell>

@@ -17,7 +17,7 @@ export function AdminNav() {
   return (
     <nav aria-label="Administration" className="-mx-1 flex gap-1 overflow-x-auto border-b border-border px-1">
       {LINKS.map((link) => {
-        const current = link.href === "/admin" ? pathname === "/admin" : pathname.startsWith(link.href);
+        const current = link.href === "/admin" ? pathname === "/admin" || pathname === "/dashboard" : pathname.startsWith(link.href);
         return (
           <Link
             key={link.href}

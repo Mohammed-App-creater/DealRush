@@ -11,18 +11,20 @@ import { budgetPosition, days, offerPermissions, sideOfUser, type Side } from ".
 
 function AcceptanceRow({ role, name, at, you }: { role: string; name: string; at: string | null; you: boolean }) {
   return (
-    <li className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
+    <li className="flex items-start gap-2 text-sm">
       {at ? (
-        <CheckCircle2 className="size-4 shrink-0 text-emerald-700" aria-hidden="true" />
+        <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden="true" />
       ) : (
-        <CircleDashed className="size-4 shrink-0 text-slate-500" aria-hidden="true" />
+        <CircleDashed className="mt-0.5 size-4 shrink-0 text-slate-500" aria-hidden="true" />
       )}
-      <span className="min-w-0 flex-1">
-        <span className="font-medium text-foreground">{you ? "You" : name}</span>
-        <span className="text-muted-foreground"> · {role}</span>
-      </span>
-      <span className={cn("shrink-0 text-xs", at ? "font-medium text-emerald-800" : "text-muted-foreground")}>
-        {at ? <time dateTime={at}>Accepted {dateTime(at)}</time> : "Has not accepted"}
+      <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-3">
+        <span className="min-w-0 break-words">
+          <span className="font-medium text-foreground">{you ? "You" : name}</span>
+          <span className="text-muted-foreground"> · {role}</span>
+        </span>
+        <span className={cn("text-xs", at ? "font-medium text-emerald-800" : "text-muted-foreground")}>
+          {at ? <time dateTime={at}>Accepted {dateTime(at)}</time> : "Has not accepted"}
+        </span>
       </span>
     </li>
   );

@@ -134,7 +134,7 @@ function FilterFields({ filters, apply }: { filters: Filters; apply: (patch: Par
 
       <div className="grid gap-1.5">
         <p id={`${ids}-skills`} className="text-sm font-medium text-foreground">Skills</p>
-        <SkillPicker by="slug" value={filters.skills} onChange={(skills) => apply({ skills })} max={12} labelledBy={`${ids}-skills`} />
+        <SkillPicker compact by="slug" value={filters.skills} onChange={(skills) => apply({ skills })} max={12} labelledBy={`${ids}-skills`} />
       </div>
     </div>
   );

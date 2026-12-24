@@ -43,7 +43,7 @@ function Row({ item, myId }: { item: NegotiationSummary; myId: string | undefine
     <li>
       <Link
         href={`/negotiations/${item.id}`}
-        className="group flex items-start gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm outline-none transition-colors hover:border-indigo-300 focus-visible:ring-2 focus-visible:ring-indigo-500 motion-reduce:transition-none sm:items-center sm:gap-4"
+        className="panel group flex items-start gap-3 p-4 outline-none transition-[box-shadow,border-color] hover:border-indigo-300 hover:shadow-lift motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-indigo-500 motion-reduce:transition-none sm:items-center sm:gap-4"
       >
         <UserAvatar user={them} size="md" />
         <div className="min-w-0 flex-1">

@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useMe } from "@/lib/auth";
 import type { Me, Role } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { SkeletonPanel } from "./shared";
 
 const ROLE_NAME: Record<Role, string> = { client: "clients", freelancer: "freelancers", admin: "administrators" };
 
@@ -21,8 +22,9 @@ export function RoleGate({ allow, children }: { allow: Role[]; children: (me: Me
   if (me.isPending) {
     return (
       <div className="space-y-4" aria-busy="true" aria-label="Loading">
-        <Skeleton className="h-9 w-64" />
-        <Skeleton className="h-64 w-full rounded-2xl" />
+        <Skeleton className="h-9 w-64 bg-indigo-100/80" />
+        <Skeleton className="h-4 w-96 max-w-full bg-indigo-100/50" />
+        <SkeletonPanel className="h-64" lines={4} />
       </div>
     );
   }

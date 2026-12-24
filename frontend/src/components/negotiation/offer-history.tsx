@@ -48,8 +48,10 @@ export function OfferHistory({ detail, myId }: { detail: NegotiationDetail; myId
               />
               <div className="min-w-0 flex-1">
                 <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-                  <span className="font-semibold tabular-nums text-foreground">{money(offer.amount)}</span>
-                  <span className="text-muted-foreground">· {days(offer.delivery_days)}</span>
+                  <span>
+                    <span className="font-semibold tabular-nums text-foreground">{money(offer.amount)}</span>
+                    <span className="text-muted-foreground"> · {days(offer.delivery_days)}</span>
+                  </span>
                   {offer.is_final ? (
                     <span className="inline-flex items-center gap-1 rounded-full bg-violet-50 px-2 py-0.5 text-xs font-medium text-violet-800">
                       <Lock className="size-3" aria-hidden="true" />
@@ -63,7 +65,7 @@ export function OfferHistory({ detail, myId }: { detail: NegotiationDetail; myId
                   {delta !== null && delta !== 0 ? (
                     <span className="tabular-nums">
                       {" "}
-                      · {delta > 0 ? "up" : "down"} {money(Math.abs(delta))} from their last price
+                      · {delta > 0 ? "up" : "down"} {money(Math.abs(delta))} from {offer.sender_id === myId ? "your" : "their"} last price
                     </span>
                   ) : null}
                 </p>

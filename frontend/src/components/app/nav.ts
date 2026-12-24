@@ -65,8 +65,12 @@ export function homeFor(role: Role | null | undefined): string {
   return "/dashboard";
 }
 
+/** Pages about one of the viewer's own projects: they sit under /projects/[id] but belong to "My projects". */
+const OWN_PROJECT_PAGE = /^\/projects\/[^/]+\/(proposals|edit)(\/|$)/;
+
 /** The nav item whose href is the longest prefix of the current path. */
 export function activeHref(items: NavItem[], pathname: string): string | null {
+  if (OWN_PROJECT_PAGE.test(pathname) && items.some((item) => item.href === "/projects/mine")) return "/projects/mine";
   let best: string | null = null;
   for (const item of items) {
     const matches = pathname === item.href || pathname.startsWith(`${item.href}/`);

@@ -121,7 +121,7 @@ export function AdminUsers({ myId }: { myId: string }) {
         <EmptyState icon={Users} title="No users match" description="Change the search or the filters." />
       ) : (
         <>
-          <Panel bodyClassName="p-0" className="hidden overflow-hidden md:block">
+          <Panel bodyClassName="p-0" className="@container hidden overflow-hidden md:block">
             <Table aria-busy={query.isFetching || undefined}>
               <TableHeader>
                 <TableRow>
@@ -129,7 +129,7 @@ export function AdminUsers({ myId }: { myId: string }) {
                   <TableHead>Role</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead>Joined</TableHead>
-                  <TableHead>Last sign-in</TableHead>
+                  <TableHead className="@max-[50rem]:hidden">Last sign-in</TableHead>
                   <TableHead className="pr-5 text-right">
                     <span className="sr-only">Actions</span>
                   </TableHead>
@@ -138,7 +138,7 @@ export function AdminUsers({ myId }: { myId: string }) {
               <TableBody>
                 {query.data.items.map((user) => (
                   <TableRow key={user.id}>
-                    <TableCell className="pl-5">
+                    <TableCell className="max-w-56 pl-5 @min-[50rem]:max-w-80">
                       <div className="flex items-center gap-3">
                         <UserAvatar user={user} size="sm" />
                         <div className="min-w-0">
@@ -152,7 +152,7 @@ export function AdminUsers({ myId }: { myId: string }) {
                       <StatusBadge status={user.status} />
                     </TableCell>
                     <TableCell className="whitespace-nowrap">{date(user.created_at)}</TableCell>
-                    <TableCell className="whitespace-nowrap text-muted-foreground">{user.last_login_at ? relativeTime(user.last_login_at) : "Never"}</TableCell>
+                    <TableCell className="whitespace-nowrap text-muted-foreground @max-[50rem]:hidden">{user.last_login_at ? relativeTime(user.last_login_at) : "Never"}</TableCell>
                     <TableCell className="pr-5 text-right">{actionButton(user)}</TableCell>
                   </TableRow>
                 ))}
@@ -168,8 +168,9 @@ export function AdminUsers({ myId }: { myId: string }) {
                     <p className="truncate font-medium text-foreground">{user.display_name}</p>
                     <p className="truncate text-xs text-muted-foreground">{user.email}</p>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      {user.role ? statusLabel(user.role) : "No role"} · joined {date(user.created_at)} · last sign-in {user.last_login_at ? relativeTime(user.last_login_at) : "never"}
+                      {user.role ? statusLabel(user.role) : "No role"} · <span className="whitespace-nowrap">joined {date(user.created_at)}</span>
                     </p>
+                    <p className="text-xs text-muted-foreground">Last sign-in {user.last_login_at ? relativeTime(user.last_login_at) : "never"}</p>
                   </div>
                   <StatusBadge status={user.status} />
                 </div>

@@ -1,8 +1,9 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, BadgeCheck, CalendarDays, ExternalLink, MapPin, Pencil, Wallet } from "lucide-react";
+import { ArrowLeft, BadgeCheck, CalendarDays, ExternalLink, MapPin, Pencil, UserRoundX, Wallet } from "lucide-react";
 import Link from "next/link";
+import { EmptyState } from "@/components/app/empty-state";
 import { ErrorState } from "@/components/app/error-state";
 import { SkillChips } from "@/components/app/skill-chips";
 import { UserAvatar } from "@/components/app/user-avatar";
@@ -60,7 +61,20 @@ export function FreelancerProfile({ id }: { id: string }) {
       <>
         {back}
         <div className="panel">
-          <ErrorState error={error} title={missing ? "This freelancer profile does not exist" : undefined} onRetry={missing ? undefined : () => void refetch()} />
+          {missing ? (
+            <EmptyState
+              icon={UserRoundX}
+              title="This freelancer profile does not exist"
+              description="The link may be old, or the account is no longer active."
+              action={
+                <Button asChild variant="outline">
+                  <Link href="/freelancers">Browse freelancers</Link>
+                </Button>
+              }
+            />
+          ) : (
+            <ErrorState error={error} onRetry={() => void refetch()} />
+          )}
         </div>
       </>
     );

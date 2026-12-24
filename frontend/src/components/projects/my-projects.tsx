@@ -12,6 +12,7 @@ import { StatusBadge } from "@/components/app/status-badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api, withQuery } from "@/lib/api";
+import { useMe } from "@/lib/auth";
 import { budgetRange, categoryLabel, date, statusLabel } from "@/lib/format";
 import type { Page, ProjectStatus, ProjectSummary } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -29,7 +30,7 @@ function Row({ project }: { project: ProjectSummary }) {
           <StatusBadge status={project.status} />
           <span className="text-xs text-muted-foreground">{categoryLabel(project.category)}</span>
         </div>
-        <h2 className="mt-2 truncate text-base font-bold text-foreground">
+        <h2 className="mt-2 line-clamp-2 text-base font-bold text-foreground lg:line-clamp-1">
           <Link href={`/projects/${project.id}`} className="rounded hover:text-primary">{project.title}</Link>
         </h2>
         <dl className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
@@ -168,18 +169,21 @@ function List() {
 }
 
 export function MyProjects() {
+  const { data: me } = useMe();
   return (
     <>
       <PageHeader
         title="My projects"
         description="Everything you have posted, from drafts to completed work."
         actions={
-          <Button asChild variant="gradient">
-            <Link href="/projects/new">
-              <PlusCircle aria-hidden />
-              Post a project
-            </Link>
-          </Button>
+          me?.role === "client" ? (
+            <Button asChild variant="gradient">
+              <Link href="/projects/new">
+                <PlusCircle aria-hidden />
+                Post a project
+              </Link>
+            </Button>
+          ) : null
         }
       />
       <OnlyRole role="client" what="manage projects">

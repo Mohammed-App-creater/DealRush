@@ -91,6 +91,7 @@ export function NotificationList() {
               const Icon = notificationIcon(notification.type);
               const isUnread = !notification.read_at;
               const href = safeLink(notification.link);
+              const typeLabel = statusLabel(notification.type);
               return (
                 <li key={notification.id} className={cn("flex items-start gap-3 px-4 py-4 sm:px-5", isUnread && "bg-secondary/40")}>
                   <span className={cn("mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full", isUnread ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>
@@ -103,7 +104,8 @@ export function NotificationList() {
                     </p>
                     <p className="mt-0.5 break-words text-sm text-muted-foreground">{notification.body}</p>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      {statusLabel(notification.type)} · <time dateTime={notification.created_at} title={dateTime(notification.created_at)}>{relativeTime(notification.created_at)}</time>
+                      {typeLabel.toLowerCase() === notification.title.trim().toLowerCase() ? null : `${typeLabel} · `}
+                      <time dateTime={notification.created_at} title={dateTime(notification.created_at)}>{relativeTime(notification.created_at)}</time>
                     </p>
                     <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
                       {href ? (

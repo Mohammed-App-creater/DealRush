@@ -51,7 +51,7 @@ export function PublicHeader() {
       >
         Skip to content
       </a>
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-6 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-3 px-4 sm:px-6 lg:gap-6 lg:px-8">
         <Logo />
         <nav aria-label="Main" className="hidden flex-1 md:block">
           <ul className="flex items-center gap-1">
@@ -63,7 +63,7 @@ export function PublicHeader() {
                     href={link.href}
                     aria-current={current ? "page" : undefined}
                     className={cn(
-                      "rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-card hover:text-foreground",
+                      "whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition-colors lg:px-3 hover:bg-card hover:text-foreground",
                       current ? "bg-card text-primary" : "text-muted-foreground",
                     )}
                   >

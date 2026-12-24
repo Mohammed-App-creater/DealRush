@@ -69,7 +69,7 @@ function MilestoneItem({ milestone, last, side, contractActive, onAction, busy }
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1 basis-60">
             <h3 className="font-semibold text-foreground">
               <span className="text-muted-foreground">{milestone.position}.</span> {milestone.title}
             </h3>
@@ -79,7 +79,7 @@ function MilestoneItem({ milestone, last, side, contractActive, onAction, busy }
               {milestone.approved_at ? ` · approved ${dateTime(milestone.approved_at)}` : ""}
             </p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3">
             <span className="text-base font-bold tabular-nums text-foreground">{money(milestone.amount)}</span>
             <StatusBadge status={milestone.status} label={submitted ? "In review" : undefined} />
           </div>

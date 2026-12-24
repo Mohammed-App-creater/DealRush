@@ -47,7 +47,7 @@ function OfferEvent({ offer, detail, mine, onShowDeal }: { offer: Offer; detail:
             <button
               type="button"
               onClick={onShowDeal}
-              className="rounded font-medium text-indigo-700 underline underline-offset-2 outline-none hover:no-underline focus-visible:ring-2 focus-visible:ring-indigo-500 lg:hidden"
+              className="-my-2 rounded py-2 font-medium text-indigo-700 underline underline-offset-2 outline-none hover:no-underline focus-visible:ring-2 focus-visible:ring-indigo-500 lg:hidden"
             >
               Review in Deal
             </button>

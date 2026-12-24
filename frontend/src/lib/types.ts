@@ -64,7 +64,7 @@ export interface Contract {
 export interface Notification { id: string; type: NotificationType; title: string; body: string; link: string; read_at: string | null; created_at: string }
 
 export interface Activity { id: string; kind: string; text: string; link: string | null; created_at: string }
-export interface ChartPoint { label: string; value: number; value2?: number }
+export interface ChartPoint { label: string; value: number }
 export interface ClientDashboard {
   total_projects: number; active_projects: number; total_proposals: number; active_negotiations: number; completed_contracts: number;
   total_spent: number; proposals_by_day: ChartPoint[]; // last 7 days

@@ -41,7 +41,7 @@ export function AccountSection({ me }: { me: Me }) {
     <section className="panel p-5 sm:p-6" aria-labelledby="account-title">
       <div className="flex flex-wrap items-center gap-4">
         <UserAvatar user={me} size="lg" />
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-[1_1_10rem]">
           <h2 id="account-title" className="truncate text-lg font-bold text-foreground">{me.display_name}</h2>
           <p className="truncate text-sm text-muted-foreground">{me.email}</p>
         </div>

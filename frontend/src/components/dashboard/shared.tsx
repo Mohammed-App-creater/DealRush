@@ -113,15 +113,36 @@ export function FilterTabs<T extends string>({
   );
 }
 
-export function RowsSkeleton({ rows = 4, className }: { rows?: number; className?: string }) {
+/**
+ * Loading placeholder shaped like a panel. The page ground and the muted skeleton tone are almost the
+ * same colour, so a bare skeleton block is invisible there: this one is a white panel with tinted bars.
+ */
+export function SkeletonPanel({ className, lines = 2 }: { className?: string; lines?: number }) {
   return (
-    <div className={cn("space-y-3", className)} aria-busy="true" aria-label="Loading">
-      {Array.from({ length: rows }, (_, i) => (
-        <Skeleton key={i} className="h-16 w-full rounded-xl" />
+    <div className={cn("panel flex flex-col gap-3 overflow-hidden p-5", className)}>
+      <Skeleton className="h-4 w-2/5 max-w-40 shrink-0 bg-indigo-100/80" />
+      {Array.from({ length: lines }, (_, i) => (
+        <Skeleton key={i} className={cn("h-3 shrink-0 bg-indigo-100/50", i % 2 ? "w-3/5" : "w-4/5")} />
       ))}
     </div>
   );
 }
+
+export function RowsSkeleton({ rows = 4, className }: { rows?: number; className?: string }) {
+  return (
+    <div className={cn("space-y-3", className)} aria-busy="true" aria-label="Loading">
+      {Array.from({ length: rows }, (_, i) => (
+        <div key={i} className="panel flex h-16 w-full flex-col justify-center gap-2.5 overflow-hidden px-5">
+          <Skeleton className="h-3.5 w-2/5 max-w-56 bg-indigo-100/80" />
+          <Skeleton className="h-3 w-3/5 max-w-96 bg-indigo-100/50" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** For StatCard: reserves two label lines, so the numbers of a row share a baseline when one label wraps. */
+export const statCardClass = "[&>div:first-child]:min-h-10";
 
 /** Small inline link styled like the reference's "View all". */
 export const viewAllClass =

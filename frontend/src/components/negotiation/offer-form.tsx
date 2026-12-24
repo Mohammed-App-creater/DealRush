@@ -180,12 +180,12 @@ export function OfferForm({ detail, side, pending, myId, submitting, serverField
                 key={title}
                 className={cn(
                   "relative flex cursor-pointer gap-2.5 rounded-xl border p-3 text-sm transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-indigo-500 has-[:focus-visible]:ring-offset-2 motion-reduce:transition-none",
-                  checked ? (final ? "border-violet-500 bg-violet-50" : "border-indigo-500 bg-indigo-50") : "border-border bg-card hover:bg-muted/50",
+                  checked ? (final ? "border-violet-600 bg-violet-50 ring-1 ring-violet-600" : "border-indigo-500 bg-indigo-50") : "border-border bg-card hover:bg-muted/50",
                 )}
               >
                 <input type="radio" name={ids.kind} className="sr-only" checked={checked} onChange={() => setIsFinal(final)} />
-                <span className={cn("mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border", checked ? "border-indigo-600" : "border-slate-400")} aria-hidden="true">
-                  {checked ? <span className="size-2 rounded-full bg-indigo-600" /> : null}
+                <span className={cn("mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border", checked ? (final ? "border-violet-700" : "border-indigo-600") : "border-slate-400")} aria-hidden="true">
+                  {checked ? <span className={cn("size-2 rounded-full", final ? "bg-violet-700" : "bg-indigo-600")} /> : null}
                 </span>
                 <span>
                   <span className="flex items-center gap-1.5 font-medium text-foreground">
@@ -199,6 +199,18 @@ export function OfferForm({ detail, side, pending, myId, submitting, serverField
           })}
         </div>
       </fieldset>
+
+      {isFinal ? (
+        <div className="flex items-start gap-2.5 rounded-xl border border-violet-300 bg-violet-50 px-3 py-2.5 text-violet-950">
+          <Lock className="mt-0.5 size-4 shrink-0 text-violet-700" aria-hidden="true" />
+          <div className="min-w-0">
+            <p className="text-sm font-semibold">A final offer is a commitment</p>
+            <p className="mt-0.5 text-xs leading-relaxed">
+              If {them.display_name} accepts, the contract is created at these terms with no further step from you. You confirm once more before it is sent.
+            </p>
+          </div>
+        </div>
+      ) : null}
 
       {replaces ? (
         <p className="flex items-start gap-1.5 rounded-lg bg-muted/60 px-3 py-2 text-xs text-foreground/80">
@@ -214,6 +226,7 @@ export function OfferForm({ detail, side, pending, myId, submitting, serverField
       ) : null}
 
       <Button type="submit" disabled={submitting} className="h-11 w-full" variant="gradient">
+        {isFinal && !submitting ? <Lock className="size-4" aria-hidden="true" /> : null}
         {submitting ? "Sending" : isFinal ? "Review final offer" : "Send counteroffer"}
       </Button>
 
